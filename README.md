@@ -205,19 +205,52 @@ python dataset/evaluate_prompts.py
 python dataset/evaluate_dataset.py
 ```
 
-## 📈 Evaluation
+## 📈 Project Results & Evaluation
 
-The project's existing evaluation notes report the following benchmark results. Re-run the included scripts in your own environment to reproduce and verify them.
+CampusFlow AI was evaluated using the **CAAD (CampusFlow Academic Announcement Dataset)** benchmark, containing **100 realistic academic circulars across six core categories**. The project report records the following results using Gemini 3.5 Flash-Lite.
 
-| Metric | Reported result |
-|---|---:|
-| Task identification precision | 82.17% |
-| Task identification recall | 88.33% |
-| Task identification F1 score | 85.14% |
-| Category classification accuracy | 94.34% |
-| Deadline exact-match / grounding accuracy | 77.78% |
-| Ambiguity detection performance | 80.00% |
-| Structured JSON validity | 100.00% |
+### Academic announcement understanding
+
+| Metric | Target | Measured result | Outcome |
+|---|---:|---:|---|
+| Task identification precision | ≥ 80.00% | **82.17%** | Exceeded |
+| Task identification recall | ≥ 85.00% | **88.33%** | Exceeded |
+| Task identification F1-score | ≥ 80.00% | **85.14%** | Exceeded |
+| Category classification accuracy | ≥ 90.00% | **94.34%** | Exceeded |
+| Deadline exact-match / grounding accuracy | ≥ 75.00% | **77.78%** | Exceeded |
+| Ambiguity detection performance | ≥ 75.00% | **80.00%** | Exceeded |
+| Structured JSON validity | 100.00% | **100.00%** | Perfect |
+
+### RAG impact: retrieval-augmented vs. isolated context
+
+The evaluation report compares document-grounding performance with and without ChromaDB-backed retrieval.
+
+| Evaluation metric | Non-RAG | RAG-augmented | Difference |
+|---|---:|---:|---:|
+| Contextual grounding accuracy | 42.50% | **91.20%** | **+48.70 percentage points** |
+| Hallucination rate | 28.40% | **2.10%** | **−26.30 percentage points** |
+| Missing-date ambiguity flagging | 65.00% | **89.50%** | **+24.50 percentage points** |
+| Source document attribution | 0.00% | **100.00%** | **+100.00 percentage points** |
+
+### Automated testing
+
+<badge color="success">24 / 24 tests passed</badge>
+
+The project's testing report records **24 passing Pytest tests, zero failures, and zero warnings**, with an execution time of **7.95 seconds**. Coverage includes authentication, announcement extraction, guardrails, task prioritization, conflict detection, study planning, RAG retrieval and isolation, API routes, and an end-to-end workflow.
+
+Run the tests locally:
+
+```bash
+python -m pytest backend/tests -v
+```
+
+### What these results demonstrate
+
+- The announcement benchmark exceeded the stated target for all reported task extraction, classification, deadline grounding, and ambiguity metrics.
+- RAG-augmented retrieval showed stronger contextual grounding and source attribution in the reported comparison.
+- The automated test suite passed all 24 tests in the recorded evaluation run.
+
+*Results above are taken from the project's included evaluation report and benchmark documentation. They are reported project results, not an independent reproduction or guarantee of performance in every deployment. Re-run the evaluation scripts and test suite to verify them in your environment.*
 
 ## 📁 Project Structure
 
